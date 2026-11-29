@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050816">
+<title>Project Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extras.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+
+<section class="scene active" id="s1">
+  <p class="eyebrow">Somewhere between distance and destiny… there is us.</p>
+  <h1 id="herName">Her Name</h1>
+  <p class="kicker" id="together"></p>
+  <button class="glow" data-next>Open your little universe</button>
+</section>
+
+<section class="scene" id="s2">
+  <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Open the letter">
+    <div class="flap"></div><div class="paper"></div><div class="front"></div>
+  </div>
+  <p class="hint" id="envHint">Tap the envelope</p>
+  <div class="glass letter" id="letterBox" hidden>
+    <p id="letter" aria-live="polite"></p>
+    <p class="sign" id="sign"></p>
+  </div>
+  <button class="glow" data-next id="s2next" hidden>There’s more for you</button>
+</section>
+
+<section class="scene scroll" id="s3">
+  <h2>Our story</h2>
+  <div class="timeline" id="timeline"></div>
+  <button class="glow" data-next>Look up at the sky</button>
+</section>
+
+<section class="scene" id="s4">
+  <h2>Our little universe</h2>
+  <p class="hint">Touch a star</p>
+  <div class="sky"><div class="moon" aria-hidden="true"></div><svg id="constellation" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+  <div class="glass starMsg" id="starMsg" aria-live="polite">&nbsp;</div>
+  <button class="glow" data-next>Until I see you again</button>
+</section>
+
+<section class="scene" id="s5">
+  <h2>Until I see you again</h2>
+  <div class="countdown" id="countdown"></div>
+  <p class="hint" id="cdMsg">Every second brings me closer to you.</p>
+  <button class="glow" data-next>Listen</button>
+</section>
+
+<section class="scene" id="s6">
+  <h2>A voice from me</h2>
+  <div class="glass player">
+    <button id="playBtn" class="round" aria-label="Play">▶</button>
+    <canvas id="wave" width="300" height="60" aria-hidden="true"></canvas>
+    <input id="seek" type="range" min="0" max="100" value="0" aria-label="Seek">
+    <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+    <p class="hint" id="audioNote" hidden>Add your recording at the path set in CONFIG.</p>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+  <button class="glow" data-next>One more thing</button>
+</section>
+
+<section class="scene" id="s6b">
+  <h2>My sunshine</h2>
+  <p class="hint" id="sfHint">Tap a sunflower</p>
+  <div class="garden" id="garden"></div>
+  <div class="glass sfMsg" id="sfMsg" hidden aria-live="polite"></div>
+  <button class="glow" data-next>One last thing</button>
+</section>
+
+<section class="scene" id="s7">
+  <p class="eyebrow">I have one last thing for you…</p>
+  <button class="glow" id="reveal">Reveal my surprise</button>
+  <div class="final" id="final" hidden>
+    <p id="surprise" class="big"></p>
+    <p class="eyebrow">Distance is temporary. What we have is worth every mile.</p>
+    <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3 5 6.3 5c2 0 3.6 1.1 4.4 2.6h2.6C14.1 6.1 15.7 5 17.7 5 21 5 23 8.4 21.6 11.7 19.5 16.4 12 21 12 21z"/></svg>
+    <p class="sign" id="finalSign"></p>
+    <button class="ghost" id="replay">Replay</button>
+  </div>
+</section>
+
+</main>
+<script src="script.js"></script>
+<script src="extras.js"></script>
+</body>
+</html>

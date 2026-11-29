@@ -1,0 +1,21 @@
+/* Project Us — extras: sunflower garden + music control. Additive only. */
+.garden{position:relative;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:.4rem;min-height:290px}
+.sf{background:none;border:0;padding:0;cursor:pointer;flex:0 0 auto;-webkit-tap-highlight-color:transparent}
+.sf.big{width:min(58vw,250px)}
+.sf.small{width:min(25vw,110px);opacity:.92}
+.sf svg{display:block;width:100%;overflow:visible;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px rgba(230,201,143,.3))}
+.sf.small svg{animation-duration:7.5s;animation-delay:-2s}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.fl{transform-box:view-box;transform-origin:100px 100px;animation:flut 4.5s ease-in-out infinite alternate}
+@keyframes flut{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.petal{transform-box:view-box;transform-origin:100px 100px;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.sf:not(.open) .petal{transform:scale(.42)}
+.sf.open svg{filter:drop-shadow(0 0 30px rgba(230,201,143,.55))}
+.ff{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 2px rgba(255,226,140,.65);opacity:0;pointer-events:none;animation:ffl var(--d) ease-in-out infinite alternate}
+@keyframes ffl{0%{opacity:0;transform:translate(0,0)}50%{opacity:.9}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+.sfMsg{font-family:var(--serif);font-size:1.3rem;font-style:italic;line-height:1.55;animation:in 1.2s ease both}
+#musicCtl{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:20;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.07);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16)}
+#musicCtl button{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:none;font-size:.95rem;color:var(--text);cursor:pointer}
+#musicCtl button.off{opacity:.55}
+#musicCtl button.off::after{content:"";position:absolute;left:12px;right:12px;top:50%;height:1.5px;background:var(--gold);transform:rotate(-40deg)}
+@media(prefers-reduced-motion:reduce){.ff{display:none}}
